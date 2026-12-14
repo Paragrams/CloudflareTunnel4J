@@ -1,20 +1,36 @@
 # CloudflareTunnel4J
-An unffocial Cloudflare tunnel library for Java
 
-# WARNING
-This library is not an official product developed in collaboration with Cloudflare. It was created to facilitate the use of named tunnel services in Java, eliminating the need for a manual Cloudflare installation.
+An unofficial Cloudflare Tunnel library for Java.
 
-# How To Operate?
-• Create a CloudflareTunnel object.
-• Configure the credentials. 
-• Start the tunnel with try block. 
+> [!WARNING]
+> This library is not an official Cloudflare product, nor was it developed in collaboration with Cloudflare. It was created to make named tunnels easy to use in Java without installing Cloudflare manually.
 
-# All Methods
-• create() -> declaration CloudflareTunnel object.
-• setToken(String text) -> configuration the primary credentials for a named tunnel. 
-• start() -> starting the tunnel process with ProcessBuilder.
-• getLog() -> contains logs from the tunnel.
-• stop() -> close and stop the tunnel. 
+## Usage
 
-# Example
-``` CloudflareTunnel tunnel = CloudflareTunnel.create().setToken(YOUR_TOKEN).start(); ```
+1. Create a `CloudflareTunnel` object.
+2. Configure the credentials.
+3. Start the tunnel inside a `try` block.
+
+## Methods
+
+| Method | Description |
+| --- | --- |
+| `create()` | Creates a `CloudflareTunnel` object. |
+| `setToken(String text)` | Sets the token for a named tunnel. |
+| `start()` | Starts the tunnel process using `ProcessBuilder`. |
+| `getLog()` | Returns the tunnel logs. |
+| `stop()` | Stops and closes the tunnel. |
+
+## Example
+
+```java
+try {
+    CloudflareTunnel tunnel = CloudflareTunnel.create()
+            .setToken("YOUR_TOKEN")
+            .start();
+
+    // Call tunnel.stop() when you're done
+} catch (Exception e) {
+    e.printStackTrace();
+}
+```
